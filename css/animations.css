@@ -1,0 +1,114 @@
+/* Load-in and scroll motion. Disabled when the user asks for less motion. */
+
+.hero__content .eyebrow,
+.hero__title,
+.hero__content .lede,
+.hero__actions,
+.hero__meta {
+  animation: rise 0.9s var(--ease) both;
+}
+
+.hero__title {
+  animation-delay: 0.12s;
+}
+
+.hero__content .lede {
+  animation-delay: 0.22s;
+}
+
+.hero__actions {
+  animation-delay: 0.32s;
+}
+
+.hero__meta {
+  animation-delay: 0.42s;
+}
+
+.hero__photo img {
+  animation: reveal 1.1s var(--ease) both;
+}
+
+.hero__vertical {
+  animation: fade 1.2s ease 0.4s both;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.service__media img {
+  transform: scale(1.01);
+  transition: transform 0.8s var(--ease);
+}
+
+.service:hover .service__media img,
+.service:focus-within .service__media img {
+  transform: scale(1.06);
+}
+
+.quiz__step.is-active,
+.quiz__result.is-active {
+  animation: rise 0.45s var(--ease) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .service:hover .service__media img,
+  .service:focus-within .service__media img {
+    transform: none;
+  }
+}

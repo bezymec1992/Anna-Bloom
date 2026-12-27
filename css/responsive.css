@@ -1,0 +1,152 @@
+/* Breakpoints for the editorial sections.
+   Header and footer keep their own queries. */
+
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .hero__photo {
+    min-height: 62vh;
+    order: -1;
+  }
+
+  .hero__vertical {
+    display: none;
+  }
+
+  .hero__content {
+    padding: 36px 28px 56px;
+  }
+
+  .about__grid,
+  .quiz__layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .about__media img {
+    aspect-ratio: 16 / 10;
+    max-height: 640px;
+  }
+
+  .services__grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'personal'
+      'online'
+      'program';
+  }
+
+  .service--personal {
+    grid-template-rows: minmax(320px, 52vh) auto;
+  }
+
+  .service--online,
+  .service--program {
+    grid-template-columns: 0.85fr 1.15fr;
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrap,
+  .services__intro {
+    width: calc(100% - 40px);
+  }
+
+  .hero__photo {
+    min-height: 68vw;
+    height: 70vh;
+  }
+
+  .hero__title {
+    font-size: 36px;
+    line-height: unset;
+  }
+
+  .hero__content {
+    padding: 32px 20px 48px;
+    gap: 20px;
+  }
+
+  .finale {
+    padding-block: 40px;
+  }
+
+  .hero__actions .btn,
+  .finale .btn,
+  .about .btn,
+  .quiz__actions .btn,
+  .quiz__nav .btn {
+    width: 100%;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .stats li {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-line-dark);
+  }
+
+  .service--online,
+  .service--program {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .service--program .service__media,
+  .service--program .service__body {
+    order: 0;
+  }
+
+  .service__media {
+    aspect-ratio: 16 / 11;
+    min-height: 0;
+    height: 100%;
+    width: 100%;
+  }
+
+  .service--personal .service__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .service--personal .service__media img {
+    object-position: center;
+  }
+
+  .service--online .service__media img {
+    object-position: center;
+  }
+
+  .quiz__panel {
+    min-height: 0;
+  }
+
+  .option {
+    min-height: 56px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__caption {
+    letter-spacing: 0.12em;
+  }
+
+  .hero__meta {
+    letter-spacing: 0.14em;
+  }
+
+  .about__title,
+  .services__title,
+  .quiz__title,
+  .finale__title {
+    font-size: 36px;
+    max-width: 100%;
+  }
+}
